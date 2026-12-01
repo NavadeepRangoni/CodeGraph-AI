@@ -1,0 +1,40 @@
+# Each phase adds only the packages it needs.
+# fastapi 0.162.5 is the last release that supports Python 3.10.
+fastapi==0.162.5
+# FastAPI's web layer. Older releases have a file-serving flaw on Windows
+# (CVE-2026-48818), and Phase 8 serves the built frontend.
+starlette>=1.1.0
+uvicorn==0.54.0
+pydantic==2.14.4
+pydantic-settings==2.15.0
+
+# Phase 2: multipart file uploads, and TOML parsing on Python 3.10.
+python-multipart==0.0.32
+tomli==2.5.0
+
+# Phase 3: Tree-sitter parsers for JavaScript, TypeScript and Java.
+tree-sitter==0.26.1
+tree-sitter-javascript==0.25.0
+tree-sitter-typescript==0.23.2
+tree-sitter-java==0.23.5
+
+# Phase 4: the knowledge graph.
+networkx==3.4.2
+
+# Phase 5: local embeddings (Sentence Transformers on PyTorch) and ChromaDB.
+# These are the newest releases that install on Python 3.10. About 280 MB to
+# download and 1 GB installed.
+chromadb==1.5.9
+sentence-transformers==6.3.0
+transformers==5.20.2
+huggingface-hub==2.5.0
+torch==2.14.1
+numpy==2.2.6
+onnxruntime==1.23.2
+
+# Phase 6: httpx is now also used by the backend to talk to Ollama.
+httpx==0.29.0
+
+# Testing
+# pytest 9.2.0 crashes on Python 3.10.0, so stay on 9.1.1.
+pytest==9.1.1

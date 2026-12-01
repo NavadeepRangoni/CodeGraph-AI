@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Local data, caches and secrets
+.cache/
+storage/*
+!storage/.gitkeep
+.env
+.env.*
+!.env.example
+*.pem
+*.key
